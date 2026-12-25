@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "Yandex Music Discord Presence",
+  "version": "1.0.1",
+  "description": "Передаёт текущий трек из Яндекс Музыки в Discord Rich Presence.",
+  "permissions": [
+    "https://music.yandex.ru/*",
+    "https://music.yandex.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.yandex.ru/*",
+        "https://music.yandex.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    "page.js"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yandex-music-discord-presence@example.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
